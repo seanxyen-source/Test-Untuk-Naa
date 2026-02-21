@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tes Bucin Unlock Stage 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    width: 400px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+h1 {
+    color: #ff4b7d;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #ffe0ea;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #ff4b7d;
+    transition: 0.4s;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 20px;
+    min-height: 60px;
+}
+
+button {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4b7d;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff1f5a;
+    transform: scale(1.05);
+}
+
+input {
+    padding: 10px;
+    width: 100%;
+    border-radius: 15px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.fade {
+    animation: fade 0.5s ease-in-out;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+#result {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff4b7d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💘 Test Untuk Naa 💘</h1>
+
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div id="quiz">
+        <div class="question fade" id="question"></div>
+        <div id="answers"></div>
+    </div>
+
+    <div id="unlockStage" style="display:none;">
+        <p>🔐 UNLOCK FINAL STAGE 🔐</p>
+        <p>Masukkan password untuk membuka stage rahasia 😏</p>
+        <input type="password" id="passwordInput" placeholder="Masukkan password...">
+        <button onclick="checkPassword()">Unlock 💖</button>
+        <p id="error" style="color:red;"></p>
+    </div>
+
+    <div id="secretStage" style="display:none;">
+        <p>💖 SECRET STAGE 💖</p>
+        <p>Siapa yang paling ganteng di dunia ini?</p>
+        <button onclick="finalLove()">Sean Ganteng 😎</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        text: "STAGE 1 😏\nKalau aku ngambek?",
+        answers: [
+            {text: "Biarin aja 😌", score: 1},
+            {text: "Chat sampai baikan 📱", score: 2},
+            {text: "Datang + peluk 🥺", score: 3}
+        ]
+    },
+    {
+        text: "STAGE 2 🥰\nKalau aku bilang 'gapapa'?",
+        answers: [
+            {text: "Yaudah percaya 🤷", score: 1},
+            {text: "Tanya pelan-pelan 💬", score: 2},
+            {text: "Paksa cerita sambil peluk 🤗", score: 3}
+        ]
+    },
+    {
+        text: "STAGE 3 😍\nAku kangen jam 2 pagi...",
+        answers: [
+            {text: "Besok aja 😴", score: 1},
+            {text: "Chat dulu 💌", score: 2},
+            {text: "Langsung telepon 💖", score: 3}
+        ]
+    }
+];
+
+let currentQuestion = 0;
+let totalScore = 0;
+
+function showQuestion() {
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const progress = document.getElementById("progress");
+
+    questionEl.innerText = questions[currentQuestion].text;
+    answersEl.innerHTML = "";
+
+    questions[currentQuestion].answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.innerText = answer.text;
+        button.onclick = () => selectAnswer(answer.score);
+        answersEl.appendChild(button);
+    });
+
+    progress.style.width = ((currentQuestion) / questions.length) * 100 + "%";
+}
+
+function selectAnswer(score) {
+    totalScore += score;
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        showQuestion();
+    } else {
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("unlockStage").style.display = "block";
+        document.getElementById("progress").style.width = "100%";
+    }
+}
+
+function checkPassword() {
+    const input = document.getElementById("passwordInput").value.toLowerCase();
+    const error = document.getElementById("error");
+
+    if (input === "sean ganteng") {
+        document.getElementById("unlockStage").style.display = "none";
+        document.getElementById("secretStage").style.display = "block";
+    } else {
+        error.innerText = "Password salah 😜 coba lagi!";
+    }
+}
+
+function finalLove() {
+    document.getElementById("secretStage").style.display = "none";
+    const result = document.getElementById("result");
+
+    if (totalScore <= 5) {
+        result.innerText = "😏 Tapi tetap sayang kok ya...";
+    } else if (totalScore <= 7) {
+        result.innerText = "🥰 Kamu bucin tapi masih malu-malu.";
+    } else {
+        result.innerText = "💖 BUCIN LEVEL DEWA + LULUS SECRET STAGE! Fix cinta sejati!";
+    }
+}
+showQuestion();
+</script>
+
+</body>
+</html>
